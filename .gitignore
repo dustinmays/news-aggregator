@@ -1,0 +1,18 @@
+# Binaries
+news-aggregator
+*.exe
+
+# Go workspace
+go.work
+go.work.sum
+
+# Test artifacts
+*.test
+*.out
+coverage.*
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
