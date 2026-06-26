@@ -2,6 +2,7 @@ package model
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 )
@@ -21,6 +22,9 @@ func TestArticleJSONRoundTrip(t *testing.T) {
 	data, err := json.Marshal(article)
 	if err != nil {
 		t.Fatalf("marshal article: %v", err)
+	}
+	if !strings.Contains(string(data), `"published_at":"2026-06-26T12:34:56Z"`) {
+		t.Fatalf("published_at did not marshal as RFC3339: %s", data)
 	}
 
 	var got Article
